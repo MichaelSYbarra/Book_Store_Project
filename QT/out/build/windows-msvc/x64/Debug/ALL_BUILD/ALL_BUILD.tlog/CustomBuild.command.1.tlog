@@ -1,0 +1,10 @@
+^C:\USERS\STEEL\DOCUMENTS\GITHUB\BOOK_STORE_PROJECT\QT\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/steel/Documents/GitHub/Book_Store_Project/QT -BC:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc --check-stamp-file C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,35 @@
+================================================================================
+Linker Errors
+Generated: 2026-12-03T20:26:37.307Z
+Total Errors: 10
+================================================================================
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: __cdecl AuthManager::AuthManager(class QObject *)" (??0AuthManager@@QEAA@PEAVQObject@@@Z) referenced in function "public: __cdecl MainWindow::MainWindow(class QWidget *)" (??0MainWindow@@QEAA@PEAVQWidget@@@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::login(class QString const &,class QString const &)" (?login@AuthManager@@QEAAXAEBVQString@@0@Z) referenced in function "private: void __cdecl MainWindow::handleLogin(class QString const &,class QString const &)" (?handleLogin@MainWindow@@AEAAXAEBVQString@@0@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::registerUser(class QString const &,class QString const &,class QString const &)" (?registerUser@AuthManager@@QEAAXAEBVQString@@00@Z) referenced in function "private: void __cdecl MainWindow::handleRegistration(class QString const &,class QString const &,class QString const &)" (?handleRegistration@MainWindow@@AEAAXAEBVQString@@00@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: class QJsonObject __cdecl AuthManager::getUser(void)const " (?getUser@AuthManager@@QEBA?AVQJsonObject@@XZ) referenced in function "public: __cdecl `public: __cdecl MainWindow::MainWindow(class QWidget *)'::`2'::<lambda_1>::operator()(void)const " (??R<lambda_1>@?1???0MainWindow@@QEAA@PEAVQWidget@@@Z@QEBA@XZ) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::loginSucceeded(void)" (?loginSucceeded@AuthManager@@QEAAXXZ) referenced in function "public: __cdecl MainWindow::MainWindow(class QWidget *)" (??0MainWindow@@QEAA@PEAVQWidget@@@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::loginFailed(class QString const &)" (?loginFailed@AuthManager@@QEAAXAEBVQString@@@Z) referenced in function "public: __cdecl MainWindow::MainWindow(class QWidget *)" (??0MainWindow@@QEAA@PEAVQWidget@@@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::registrationSucceeded(void)" (?registrationSucceeded@AuthManager@@QEAAXXZ) referenced in function "public: __cdecl MainWindow::MainWindow(class QWidget *)" (??0MainWindow@@QEAA@PEAVQWidget@@@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2019] (MSVC)
+unresolved external symbol "public: void __cdecl AuthManager::registrationFailed(class QString const &)" (?registrationFailed@AuthManager@@QEAAXAEBVQString@@@Z) referenced in function "public: __cdecl MainWindow::MainWindow(class QWidget *)" (??0MainWindow@@QEAA@PEAVQWidget@@@Z) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK2001] (MSVC)
+unresolved external symbol "public: static struct QMetaObject const AuthManager::staticMetaObject" (?staticMetaObject@AuthManager@@2UQMetaObject@@B) [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]
+
+[LNK1120] (MSVC)
+9 unresolved externals [C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj]

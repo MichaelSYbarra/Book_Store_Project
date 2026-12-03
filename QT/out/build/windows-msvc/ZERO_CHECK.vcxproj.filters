@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\CMakeFiles\32ae1070023d3194900ce1094a5a3a55\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{5084403C-D076-3DB5-AF78-AF859583EF02}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
