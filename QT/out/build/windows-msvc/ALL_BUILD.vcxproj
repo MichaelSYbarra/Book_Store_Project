@@ -174,9 +174,13 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreClient.vcxproj">
-      <Project>{CFB1F4B0-368E-3CC6-A57D-EE9975314F26}</Project>
-      <Name>BookStoreClient</Name>
+    <ProjectReference Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer.vcxproj">
+      <Project>{05A0A4EC-1F9F-3462-AAFB-CE4629E14965}</Project>
+      <Name>BookStoreCustomer</Name>
+    </ProjectReference>
+    <ProjectReference Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreManager.vcxproj">
+      <Project>{4FF81AF3-0308-3100-8723-A3391F3FEEE9}</Project>
+      <Name>BookStoreManager</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

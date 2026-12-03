@@ -1,3 +1,4 @@
-C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/BookStoreClient.dir
+C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/BookStoreCustomer.dir
+C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/BookStoreManager.dir
 C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/ALL_BUILD.dir
 C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/ZERO_CHECK.dir

@@ -1,0 +1,28 @@
+^C:\USERS\STEEL\DOCUMENTS\GITHUB\BOOK_STORE_PROJECT\QT\OUT\BUILD\WINDOWS-MSVC\CMAKEFILES\8D8955F1466CA5A016C7F53D7D18DFC4\TIMESTAMP_(CONFIG).RULE
+setlocal
+cd C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc
+if %errorlevel% neq 0 goto :cmEnd
+C:
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_autogen C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/BookStoreCustomer_autogen.dir/AutogenInfo.json Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E touch C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/BookStoreCustomer_autogen/timestamp_Debug
+if %errorlevel% neq 0 goto :cmEnd
+"C:\Program Files\CMake\bin\cmake.exe" -E cmake_transform_depfile "Visual Studio 18 2026" MSBuildAdditionalInputs C:/Users/steel/Documents/GitHub/Book_Store_Project/QT C:/Users/steel/Documents/GitHub/Book_Store_Project/QT C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/BookStoreCustomer_autogen/deps_Debug C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/d/8561ed8efb7fdc52c5b04ac29edcb976d9cf63f93357687acf4c68b2f8040a53.AdditionalInputs
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
+^C:\USERS\STEEL\DOCUMENTS\GITHUB\BOOK_STORE_PROJECT\QT\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/steel/Documents/GitHub/Book_Store_Project/QT -BC:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc --check-stamp-file C:/Users/steel/Documents/GitHub/Book_Store_Project/QT/out/build/windows-msvc/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

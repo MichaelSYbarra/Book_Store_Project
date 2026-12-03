@@ -8,14 +8,18 @@
 		<Platform Name="x64"/>
 	</Configurations>
 	<Project Path="ALL_BUILD.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="c79cd929-1086-3b04-818f-cb340146de25" DefaultStartup="true">
-		<BuildDependency Project="BookStoreClient.vcxproj"/>
+		<BuildDependency Project="BookStoreCustomer.vcxproj"/>
+		<BuildDependency Project="BookStoreManager.vcxproj"/>
 		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
 		<Build Solution="Debug|*" Project="false"/>
 		<Build Solution="Release|*" Project="false"/>
 		<Build Solution="MinSizeRel|*" Project="false"/>
 		<Build Solution="RelWithDebInfo|*" Project="false"/>
 	</Project>
-	<Project Path="BookStoreClient.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="cfb1f4b0-368e-3cc6-a57d-ee9975314f26">
+	<Project Path="BookStoreCustomer.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="05a0a4ec-1f9f-3462-aafb-ce4629e14965">
+		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
+	</Project>
+	<Project Path="BookStoreManager.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="4ff81af3-0308-3100-8723-a3391f3feee9">
 		<BuildDependency Project="ZERO_CHECK.vcxproj"/>
 	</Project>
 	<Project Path="ZERO_CHECK.vcxproj" Type="8bc9ceb8-8b4a-11d0-8d11-00a0c91bc942" Id="31c52f2c-7e51-3991-a47c-4f9b7baab31b"/>

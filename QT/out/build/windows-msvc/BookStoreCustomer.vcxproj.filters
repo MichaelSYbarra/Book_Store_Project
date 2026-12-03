@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\mocs_compilation_Debug.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\Customer\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\Customer\MainWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\Customer\CustomerHomePage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\shared\auth\AuthManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\shared\pages\LoginPage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\mocs_compilation_Release.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\mocs_compilation_MinSizeRel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\mocs_compilation_RelWithDebInfo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\Customer\MainWindow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\Customer\CustomerHomePage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\shared\auth\AuthManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\src\shared\pages\LoginPage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\CMakeFiles\8d8955f1466ca5a016c7f53d7d18dfc4\timestamp_(CONFIG).rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\timestamp_Debug" />
+    <None Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\timestamp_Release" />
+    <None Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\timestamp_MinSizeRel" />
+    <None Include="C:\Users\steel\Documents\GitHub\Book_Store_Project\QT\out\build\windows-msvc\BookStoreCustomer_autogen\timestamp_RelWithDebInfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{5084403C-D076-3DB5-AF78-AF859583EF02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{3830EB93-8987-3795-9EB1-536D1C579B80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{6AAA8AB7-6C76-3BE3-8AC6-FB0DA14D96CC}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

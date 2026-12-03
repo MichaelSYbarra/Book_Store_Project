@@ -10,24 +10,52 @@ set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets Network)
 
-add_executable(BookStoreClient
-    src/main.cpp
 
-    src/MainWindow.h
-    src/MainWindow.cpp
 
-    src/auth/AuthManager.h
-    src/auth/AuthManager.cpp
+add_executable(BookStoreCustomer
+    src/Customer/main.cpp
+    src/Customer/MainWindow.cpp
+    src/Customer/MainWindow.h
+    src/Customer/CustomerHomePage.cpp
+    src/Customer/CustomerHomePage.h
 
-    src/pages/LoginPage.h
-    src/pages/LoginPage.cpp
+    src/shared/auth/AuthManager.cpp
+    src/shared/auth/AuthManager.h
 
-    src/pages/CustomerHomePage.h
-    src/pages/CustomerHomePage.cpp
+    src/shared/pages/LoginPage.cpp
+    src/shared/pages/LoginPage.h
 )
 
-target_link_libraries(BookStoreClient
-    PRIVATE
+add_executable(BookStoreManager
+    src/Manager/main.cpp
+    src/Manager/MainWindow.cpp
+    src/Manager/MainWindow.h
+    src/Manager/ManagerHomePage.cpp
+    src/Manager/ManagerHomePage.h
+
+    src/shared/auth/AuthManager.cpp
+    src/shared/auth/AuthManager.h
+
+    src/shared/pages/LoginPage.cpp
+    src/shared/pages/LoginPage.h
+)
+
+target_link_libraries(BookStoreCustomer PRIVATE
     Qt6::Widgets
     Qt6::Network
+)
+
+target_link_libraries(BookStoreManager PRIVATE
+    Qt6::Widgets
+    Qt6::Network
+)
+
+target_include_directories(BookStoreCustomer PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/shared
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Customer
+)
+
+target_include_directories(BookStoreManager PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/shared
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/Manager
 )
