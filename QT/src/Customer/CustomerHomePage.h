@@ -11,6 +11,7 @@ class QStackedWidget;
 class QTableWidget;
 class QNetworkAccessManager;
 class QSpinBox;
+class QLineEdit;
 
 class CustomerHomePage : public QWidget
 {
@@ -46,6 +47,10 @@ private:
     QTableWidget *booksTable;
     QSpinBox *bookQuantitySpinBox;
 
+    QLineEdit *searchInput;
+    QPushButton *searchButton;
+    QPushButton *clearSearchButton;
+
     // Order page
     QTableWidget *cartTable;
     QLabel *cartTotalLabel;
@@ -73,6 +78,8 @@ private:
     // Shared helpers
     void showBooksPage();
     void showOrderPage();
+
+    void searchBooks();
 
     QString getErrorMessage(
         const QByteArray &responseData,

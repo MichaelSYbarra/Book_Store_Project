@@ -1,6 +1,7 @@
 
 #include "CustomerHomePage.h"
 
+#include <QUrlQuery>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -11,6 +12,7 @@
 #include <QHeaderView>
 #include <QSpinBox>
 #include <QMessageBox>
+#include <QLineEdit>
 
 #include <QNetworkAccessManager>
 #include <QNetworkRequest>
@@ -102,6 +104,21 @@ CustomerHomePage::CustomerHomePage(
         "font-size: 18px;"
         "font-weight: bold;"
     );
+
+    // Book search controls
+    auto *searchLayout = new QHBoxLayout();
+
+    searchInput = new QLineEdit(this);
+    searchInput->setPlaceholderText("Search books by title or author...");
+
+    searchButton = new QPushButton("Search", this);
+    clearSearchButton = new QPushButton("Clear", this);
+
+    searchLayout->addWidget(searchInput);
+    searchLayout->addWidget(searchButton);
+    searchLayout->addWidget(clearSearchButton);
+
+    booksLayout->addLayout(searchLayout);
 
     refreshButton = new QPushButton("Refresh Books");
 
@@ -291,6 +308,18 @@ CustomerHomePage::CustomerHomePage(
     // ==================================================
     // CONNECTIONS
     // ==================================================
+
+    connect(searchButton, &QPushButton::clicked,
+        this, &CustomerHomePage::searchBooks);
+
+    connect(searchInput, &QLineEdit::returnPressed,
+            this, &CustomerHomePage::searchBooks);
+
+    connect(clearSearchButton, &QPushButton::clicked,
+            this, [this]() {
+                searchInput->clear();
+                loadBooks();
+            });
 
     connect(
         booksButton,
@@ -1128,3 +1157,129 @@ void CustomerHomePage::enableLogoutButton()
 {
     logoutButton->setEnabled(true);
 }
+
+
+void CustomerHomePage::searchBooks()
+{
+    QString keyword = searchInput->text().trimmed();
+
+    if (keyword.isEmpty()) {
+        loadBooks();
+        return;
+    }
+
+    // Build the search URL
+    QUrl url(apiBaseUrl + "/api/v1/books/search");
+
+    QUrlQuery query;
+    query.addQueryItem("q", keyword);
+    url.setQuery(query);
+
+    // Create request and add authentication
+    QNetworkRequest request{url};
+
+    request.setRawHeader(
+        "Authorization",
+        QString("Bearer %1").arg(accessToken).toUtf8()
+    );
+
+    QNetworkReply *reply = networkManager->get(request);
+
+    qDebug() << "Search URL:" << request.url();
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+
+        // Handle request errors
+        if (reply->error() != QNetworkReply::NoError) {
+            int statusCode = reply->attribute(
+                QNetworkRequest::HttpStatusCodeAttribute
+            ).toInt();
+
+            QByteArray responseBody = reply->readAll();
+
+            QString error = QString(
+                "URL: %1\nHTTP Status: %2\nError: %3\nResponse: %4"
+            ).arg(
+                reply->url().toString(),
+                QString::number(statusCode),
+                reply->errorString(),
+                QString::fromUtf8(responseBody)
+            );
+
+            QMessageBox::warning(this, "Search Failed", error);
+
+            reply->deleteLater();
+            return;
+        }
+
+        // Parse JSON response
+        QJsonDocument document =
+            QJsonDocument::fromJson(reply->readAll());
+
+        if (!document.isArray()) {
+            QMessageBox::warning(
+                this,
+                "Search Failed",
+                "The server returned an unexpected response."
+            );
+
+            reply->deleteLater();
+            return;
+        }
+
+        QJsonArray books = document.array();
+
+        // Clear existing books
+        booksTable->setRowCount(0);
+
+        // Populate table
+        for (const QJsonValue &value : books) {
+            QJsonObject book = value.toObject();
+
+            int row = booksTable->rowCount();
+            booksTable->insertRow(row);
+
+            booksTable->setItem(
+                row, 0,
+                new QTableWidgetItem(book["title"].toString())
+            );
+
+            booksTable->setItem(
+                row, 1,
+                new QTableWidgetItem(book["author"].toString())
+            );
+
+            booksTable->setItem(
+                row, 2,
+                new QTableWidgetItem(
+                    QString("$%1").arg(
+                        book["price"].toString().toDouble(),
+                        0, 'f', 2
+                    )
+                )
+            );
+
+            booksTable->setItem(
+                row, 3,
+                new QTableWidgetItem(
+                    QString::number(book["available_copies"].toInt())
+                )
+            );
+
+            // Preserve hidden book ID column
+            QString bookId = book["_id"].toString();
+
+            if (bookId.isEmpty()) {
+                bookId = book["id"].toString();
+            }
+
+            booksTable->setItem(
+                row, 4,
+                new QTableWidgetItem(bookId)
+            );
+        }
+
+        reply->deleteLater();
+    });
+}
+
