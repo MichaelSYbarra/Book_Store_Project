@@ -16,6 +16,9 @@ MainWindow::MainWindow(QWidget *parent)
     // Create authentication manager
     authManager = new AuthManager(this);
 
+    // Initialize dashboard pointer
+    homePage = nullptr;
+
     // Create page container
     pageStack = new QStackedWidget(this);
     setCentralWidget(pageStack);
@@ -49,6 +52,13 @@ MainWindow::MainWindow(QWidget *parent)
             QString name =
                 authManager->getUser()["name"].toString();
 
+            // Remove any previous dashboard
+            if (homePage != nullptr) {
+                pageStack->removeWidget(homePage);
+                delete homePage;
+                homePage = nullptr;
+            }
+
             // Create customer dashboard
             homePage = new CustomerHomePage(
                 name,
@@ -57,6 +67,14 @@ MainWindow::MainWindow(QWidget *parent)
             );
 
             pageStack->addWidget(homePage);
+
+            // Connect logout request
+            connect(
+                homePage,
+                &CustomerHomePage::logoutRequested,
+                authManager,
+                &AuthManager::logout
+            );
 
             // Switch from login to dashboard
             pageStack->setCurrentWidget(homePage);
@@ -106,6 +124,54 @@ MainWindow::MainWindow(QWidget *parent)
                 "Registration Failed",
                 message
             );
+        }
+    );
+
+    // Successful logout
+    connect(
+        authManager,
+        &AuthManager::logoutSucceeded,
+        this,
+        [this]() {
+
+            if (homePage != nullptr) {
+
+                // Remove dashboard from page stack
+                pageStack->removeWidget(homePage);
+
+                // Delete dashboard
+                delete homePage;
+                homePage = nullptr;
+            }
+
+            // Return to login screen
+            pageStack->setCurrentWidget(loginPage);
+
+            QMessageBox::information(
+                this,
+                "Logged Out",
+                "You have successfully logged out."
+            );
+        }
+    );
+
+    // Failed logout
+    connect(
+        authManager,
+        &AuthManager::logoutFailed,
+        this,
+        [this](const QString &message) {
+
+            QMessageBox::warning(
+                this,
+                "Logout Failed",
+                message
+            );
+
+            // Re-enable logout button so user can retry
+            if (homePage != nullptr) {
+                homePage->enableLogoutButton();
+            }
         }
     );
 }

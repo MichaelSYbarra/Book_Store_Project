@@ -44,7 +44,9 @@ template <> constexpr inline auto AuthManager::qt_create_metaobjectdata<qt_meta_
         "loginFailed",
         "message",
         "registrationSucceeded",
-        "registrationFailed"
+        "registrationFailed",
+        "logoutSucceeded",
+        "logoutFailed"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -58,6 +60,12 @@ template <> constexpr inline auto AuthManager::qt_create_metaobjectdata<qt_meta_
         QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'registrationFailed'
         QtMocHelpers::SignalData<void(const QString &)>(6, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 4 },
+        }}),
+        // Signal 'logoutSucceeded'
+        QtMocHelpers::SignalData<void()>(7, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'logoutFailed'
+        QtMocHelpers::SignalData<void(const QString &)>(8, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::QString, 4 },
         }}),
     };
@@ -87,6 +95,8 @@ void AuthManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         case 1: _t->loginFailed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         case 2: _t->registrationSucceeded(); break;
         case 3: _t->registrationFailed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 4: _t->logoutSucceeded(); break;
+        case 5: _t->logoutFailed((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         default: ;
         }
     }
@@ -98,6 +108,10 @@ void AuthManager::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         if (QtMocHelpers::indexOfMethod<void (AuthManager::*)()>(_a, &AuthManager::registrationSucceeded, 2))
             return;
         if (QtMocHelpers::indexOfMethod<void (AuthManager::*)(const QString & )>(_a, &AuthManager::registrationFailed, 3))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (AuthManager::*)()>(_a, &AuthManager::logoutSucceeded, 4))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (AuthManager::*)(const QString & )>(_a, &AuthManager::logoutFailed, 5))
             return;
     }
 }
@@ -121,14 +135,14 @@ int AuthManager::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 6)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 6;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 6)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 4;
+        _id -= 6;
     }
     return _id;
 }
@@ -155,5 +169,17 @@ void AuthManager::registrationSucceeded()
 void AuthManager::registrationFailed(const QString & _t1)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 3, nullptr, _t1);
+}
+
+// SIGNAL 4
+void AuthManager::logoutSucceeded()
+{
+    QMetaObject::activate(this, &staticMetaObject, 4, nullptr);
+}
+
+// SIGNAL 5
+void AuthManager::logoutFailed(const QString & _t1)
+{
+    QMetaObject::activate<void>(this, &staticMetaObject, 5, nullptr, _t1);
 }
 QT_WARNING_POP

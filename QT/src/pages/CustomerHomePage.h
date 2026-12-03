@@ -10,6 +10,7 @@ class QPushButton;
 class QStackedWidget;
 class QTableWidget;
 class QNetworkAccessManager;
+class QSpinBox;
 
 class CustomerHomePage : public QWidget
 {
@@ -22,27 +23,63 @@ public:
         QWidget *parent = nullptr
     );
 
-private:
-    QLabel *welcomeLabel;
-    QLabel *booksStatusLabel;
 
+    void enableLogoutButton();
+
+signals:
+    void logoutRequested();
+
+private:
+    // Header and navigation
+    QLabel *welcomeLabel;
     QPushButton *booksButton;
     QPushButton *orderButton;
-    QPushButton *refreshButton;
+
+    QPushButton *logoutButton;
 
     QStackedWidget *contentStack;
+
+    // Books page
+    QLabel *booksStatusLabel;
+    QPushButton *refreshButton;
+    QPushButton *addBookButton;
     QTableWidget *booksTable;
+    QSpinBox *bookQuantitySpinBox;
 
+    // Order page
+    QTableWidget *cartTable;
+    QLabel *cartTotalLabel;
+    QPushButton *removeBookButton;
+    QPushButton *checkoutButton;
+    QLabel *cartStatusLabel;
+
+    // API connection
     QNetworkAccessManager *networkManager;
-
     QString accessToken;
     QString apiBaseUrl;
 
+    // Book catalog
     void loadBooks();
 
-private slots:
+    // Shopping cart
+    void addSelectedBook();
+    void removeSelectedBook();
+    void updateCartTotal();
+
+    // Checkout and billing
+    void finalizeOrder();
+    void downloadBill(const QString &orderId);
+
+    // Shared helpers
     void showBooksPage();
     void showOrderPage();
+
+    QString getErrorMessage(
+        const QByteArray &responseData,
+        const QString &fallback
+    ) const;
+
+
 };
 
 #endif

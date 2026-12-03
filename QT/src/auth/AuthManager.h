@@ -16,6 +16,7 @@ public:
     explicit AuthManager(QObject *parent = nullptr);
 
     void login(const QString &username, const QString &password);
+    void logout();
 
     void registerUser(
         const QString &username,
@@ -34,6 +35,9 @@ signals:
 
     void registrationSucceeded();
     void registrationFailed(const QString &message);
+
+    void logoutSucceeded();
+    void logoutFailed(const QString &message);
 
 private:
     QNetworkAccessManager *networkManager;

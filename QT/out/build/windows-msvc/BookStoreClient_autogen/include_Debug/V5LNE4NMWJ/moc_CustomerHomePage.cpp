@@ -39,16 +39,13 @@ template <> constexpr inline auto CustomerHomePage::qt_create_metaobjectdata<qt_
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
         "CustomerHomePage",
-        "showBooksPage",
-        "",
-        "showOrderPage"
+        "logoutRequested",
+        ""
     };
 
     QtMocHelpers::UintData qt_methods {
-        // Slot 'showBooksPage'
-        QtMocHelpers::SlotData<void()>(1, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'showOrderPage'
-        QtMocHelpers::SlotData<void()>(3, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Signal 'logoutRequested'
+        QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -72,12 +69,14 @@ void CustomerHomePage::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int
     auto *_t = static_cast<CustomerHomePage *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->showBooksPage(); break;
-        case 1: _t->showOrderPage(); break;
+        case 0: _t->logoutRequested(); break;
         default: ;
         }
     }
-    (void)_a;
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (CustomerHomePage::*)()>(_a, &CustomerHomePage::logoutRequested, 0))
+            return;
+    }
 }
 
 const QMetaObject *CustomerHomePage::metaObject() const
@@ -99,15 +98,21 @@ int CustomerHomePage::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 2)
+        if (_id < 1)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 2;
+        _id -= 1;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 2)
+        if (_id < 1)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 2;
+        _id -= 1;
     }
     return _id;
+}
+
+// SIGNAL 0
+void CustomerHomePage::logoutRequested()
+{
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
 }
 QT_WARNING_POP

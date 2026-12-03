@@ -156,3 +156,70 @@ bool AuthManager::isAuthenticated() const
 {
     return !accessToken.isEmpty();
 }
+
+// ==================================================
+// LOGOUT
+// ==================================================
+
+void AuthManager::logout()
+{
+    if (accessToken.isEmpty()) {
+        emit logoutFailed("No active login session.");
+        return;
+    }
+
+    QUrl url(baseUrl + "/api/auth/logout");
+
+    QNetworkRequest request(url);
+
+    request.setRawHeader(
+        "Authorization",
+        QByteArray("Bearer ") + accessToken.toUtf8()
+    );
+
+    QNetworkReply *reply = networkManager->post(
+        request,
+        QByteArray()
+    );
+
+    connect(
+        reply,
+        &QNetworkReply::finished,
+        this,
+        [this, reply]()
+        {
+            int statusCode = reply->attribute(
+                QNetworkRequest::HttpStatusCodeAttribute
+            ).toInt();
+
+            QByteArray responseData = reply->readAll();
+
+            if (reply->error() != QNetworkReply::NoError ||
+                statusCode != 200)
+            {
+                QJsonDocument document =
+                    QJsonDocument::fromJson(responseData);
+
+                QString message =
+                    document.object()["message"].toString();
+
+                if (message.isEmpty()) {
+                    message = reply->errorString();
+                }
+
+                emit logoutFailed(message);
+
+                reply->deleteLater();
+                return;
+            }
+
+            // Clear local authentication information
+            accessToken.clear();
+            currentUser = QJsonObject();
+
+            emit logoutSucceeded();
+
+            reply->deleteLater();
+        }
+    );
+}
